@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+      - BudgetDB:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: budget
+      POSTGRES_DB: budget
+    shm_size: 128mb
+
+  grafana:
+    image: grafana/grafana
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+
+volumes:
+  BudgetDB:
+  grafana-storage:

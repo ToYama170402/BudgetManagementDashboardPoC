@@ -1,0 +1,19 @@
+apiVersion: 1
+
+datasources:
+  - name: CASruBudgetDB
+    type: postgres
+    uid: CASruBudgetDB
+    access: proxy
+    url: db:5432
+    user: postgres
+    editable: false
+
+    jsonData:
+      database: budget
+      sslmode: disable
+      postgresVersion: 1500
+      timescaledb: false
+
+    secureJsonData:
+      password: budget
